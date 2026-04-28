@@ -1,0 +1,374 @@
+/* ========================================
+   Mozilla Protocol-inspired Design System
+   Sharp, minimal, no rounded corners
+   ======================================== */
+
+/* --- CSS Custom Properties (Design Tokens) --- */
+:root {
+  --color-moz-black: #161616;
+  --color-moz-black-strong: #000000;
+  --color-moz-white: #fafafa;
+  --color-moz-white-strong: #ffffff;
+  --color-moz-gray: #b3b3b3;
+  --color-moz-gray-light: #e8e8e8;
+  --color-moz-gray-mid: #6d6d6d;
+  --color-moz-gray-dark: #414141;
+
+  --color-moz-green: #00d230;
+  --color-moz-green-light: #d6ffcd;
+  --color-moz-green-mid: #28733f;
+  --color-moz-green-dark: #022611;
+
+  --color-moz-aqua: #87e3cd;
+
+  --color-moz-blue: #0060df;
+  --color-moz-blue-light: #aaf2ff;
+  --color-moz-blue-mid: #0250bb;
+  --color-moz-blue-dark: #054096;
+
+  --color-moz-pink-mid: #ae49ec;
+
+  --color-marketing-gray-10: #f9f9fa;
+  --color-marketing-gray-20: #ededf0;
+  --color-marketing-gray-30: #cdcdd4;
+  --color-marketing-gray-50: #9595a2;
+  --color-marketing-gray-70: #5e5e72;
+  --color-marketing-gray-90: #1f2033;
+  --color-ink-90: #20123a;
+
+  --color-text-primary: var(--color-moz-black);
+  --color-text-secondary: var(--color-marketing-gray-70);
+  --color-text-tertiary: var(--color-moz-gray-mid);
+  --color-background: var(--color-moz-white);
+  --color-background-secondary: var(--color-marketing-gray-10);
+  --color-border: var(--color-marketing-gray-30);
+
+  --color-primary: var(--color-moz-blue);
+  --color-primary-hover: var(--color-moz-blue-mid);
+  --color-primary-active: var(--color-moz-blue-dark);
+  --color-primary-text: var(--color-moz-white-strong);
+
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+
+  --sidebar-width: 220px;
+  --content-max-width: 800px;
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--spacing-md);
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.375rem; }
+h4 { font-size: 1.125rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: 0.875rem; }
+
+p {
+  margin-bottom: var(--spacing-md);
+}
+
+/* --- Main Content --- */
+.main-content {
+  margin-left: var(--sidebar-width);
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  max-width: calc(var(--content-max-width) + var(--sidebar-width));
+}
+
+/* --- Utility Classes --- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+/* --- Tool View Management --- */
+.tool-view {
+  animation: fadeIn var(--transition-normal);
+}
+
+.tool-view.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- Home Page --- */
+.home-header {
+  margin-bottom: var(--spacing-2xl);
+  padding-bottom: var(--spacing-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.home-header h1 {
+  margin-bottom: var(--spacing-sm);
+}
+
+.home-header p {
+  color: var(--color-text-secondary);
+  font-size: 1.0625rem;
+  max-width: 560px;
+  margin-bottom: 0;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+.tools-grid .mzp-c-card-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  color: inherit;
+}
+
+.tools-grid .mzp-c-card-description {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.5;
+}
+
+.why-section {
+  margin-top: var(--spacing-3xl);
+  padding-top: var(--spacing-xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.why-section h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.why-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.why-list li {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-marketing-gray-20);
+}
+
+.why-list li strong {
+  display: block;
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+/* --- Form Extras --- */
+.char-count {
+  float: right;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.examples-section {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.examples-section h4 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--spacing-md);
+}
+
+.examples-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.example-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.example-chip:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* --- Copy Button Success State --- */
+.mzp-c-button.mzp-t-success {
+  background-color: var(--color-moz-green);
+  border-color: var(--color-moz-green);
+  color: var(--color-moz-black);
+}
+
+.mzp-c-button.mzp-t-success:hover {
+  background-color: #00c02d;
+  border-color: #00c02d;
+}
+
+/* --- Error Message --- */
+.mzp-c-error-message {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: 0.875rem;
+  color: var(--color-moz-pink-mid);
+  margin-top: var(--spacing-xs);
+}
+
+.mzp-c-error-message svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- Tool Page Header --- */
+.tool-header {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tool-header h1 {
+  margin-bottom: var(--spacing-xs);
+}
+
+.tool-header p {
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+  margin-bottom: 0;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    padding: var(--spacing-lg);
+    padding-top: calc(var(--spacing-xl) + 48px);
+  }
+
+  h1 { font-size: 1.625rem; }
+  h2 { font-size: 1.375rem; }
+  h3 { font-size: 1.125rem; }
+
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mzp-c-choices-inline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+
+  .examples-list {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .example-chip {
+    width: 100%;
+  }
+
+  .mzp-c-button-container {
+    flex-direction: column;
+  }
+
+  .mzp-c-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .home-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .home-header p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .why-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

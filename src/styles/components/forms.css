@@ -1,0 +1,102 @@
+/* --- Forms --- */
+.mzp-c-form {
+  width: 100%;
+}
+
+.mzp-c-form-field {
+  margin-bottom: var(--spacing-lg);
+}
+
+.mzp-c-form-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+  letter-spacing: 0.01em;
+}
+
+.mzp-c-form-label .optional {
+  font-weight: 400;
+  color: var(--color-text-tertiary);
+  margin-left: var(--spacing-xs);
+}
+
+.mzp-c-text-input,
+.mzp-c-textarea {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background-color: var(--color-moz-white-strong);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  transition: border-color var(--transition-fast);
+}
+
+.mzp-c-text-input:hover,
+.mzp-c-textarea:hover {
+  border-color: var(--color-marketing-gray-50);
+}
+
+.mzp-c-text-input:focus,
+.mzp-c-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.mzp-c-text-input::placeholder,
+.mzp-c-textarea::placeholder {
+  color: var(--color-moz-gray);
+}
+
+.mzp-c-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.mzp-c-field-note {
+  font-size: 0.8125rem;
+  color: var(--color-text-tertiary);
+  margin-top: var(--spacing-xs);
+}
+
+.mzp-c-form-field.mzp-has-error .mzp-c-text-input,
+.mzp-c-form-field.mzp-has-error .mzp-c-textarea {
+  border-color: var(--color-moz-pink-mid);
+}
+
+.mzp-c-form-field.mzp-has-error .mzp-c-text-input:focus,
+.mzp-c-form-field.mzp-has-error .mzp-c-textarea:focus {
+  border-color: var(--color-moz-pink-mid);
+}
+
+.mzp-c-form-field.mzp-has-success .mzp-c-text-input,
+.mzp-c-form-field.mzp-has-success .mzp-c-textarea {
+  border-color: var(--color-moz-green);
+}
+
+.mzp-c-choices-inline {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: center;
+}
+
+.mzp-c-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+
+.mzp-c-choice input[type="radio"],
+.mzp-c-choice input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+  border-radius: 0;
+}

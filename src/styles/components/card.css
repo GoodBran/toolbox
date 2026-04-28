@@ -1,0 +1,30 @@
+/* --- Cards --- */
+.mzp-c-card {
+  background-color: var(--color-moz-white-strong);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+}
+
+.mzp-c-card.mzp-t-dark {
+  background-color: var(--color-ink-90);
+  color: var(--color-moz-white);
+  border-color: transparent;
+}
+
+.mzp-c-card-content {
+  padding: var(--spacing-lg);
+}
+
+.mzp-c-card-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  color: inherit;
+}
+
+.mzp-c-card-description {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.5;
+}
