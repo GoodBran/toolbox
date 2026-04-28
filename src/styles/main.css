@@ -109,7 +109,13 @@ p {
 .main-content {
   margin-left: var(--sidebar-width);
   padding: var(--spacing-2xl) var(--spacing-xl);
-  max-width: calc(var(--content-max-width) + var(--sidebar-width));
+  min-height: 100vh;
+}
+
+/* Content wrapper for consistent centering */
+.content-wrapper {
+  max-width: 680px;
+  margin: 0 auto;
 }
 
 /* --- Utility Classes --- */

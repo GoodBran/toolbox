@@ -55,143 +55,147 @@
 
     <!-- Home View -->
     <div class="tool-view" id="view-home">
-      <div class="home-header">
-        <h1>Toolbox</h1>
-        <p>Handy web utilities for daily tasks. Simple, fast, and privacy-focused — everything runs in your browser.</p>
-      </div>
+      <div class="content-wrapper">
+        <div class="home-header">
+          <h1>Toolbox</h1>
+          <p>Handy web utilities for daily tasks. Simple, fast, and privacy-focused — everything runs in your browser.</p>
+        </div>
 
-      <div class="tools-grid">
-        <div class="mzp-c-card">
-          <div class="mzp-c-card-content">
-            <h3 class="mzp-c-card-title">URL Decoder</h3>
-            <p class="mzp-c-card-description">Encode and decode URLs and URI components. Handle special characters, query parameters, and Unicode.</p>
-            <a href="#url-decoder" class="mzp-c-button mzp-t-primary" data-tool="url-decoder">Open</a>
+        <div class="tools-grid">
+          <div class="mzp-c-card">
+            <div class="mzp-c-card-content">
+              <h3 class="mzp-c-card-title">URL Decoder</h3>
+              <p class="mzp-c-card-description">Encode and decode URLs and URI components. Handle special characters, query parameters, and Unicode.</p>
+              <a href="#url-decoder" class="mzp-c-button mzp-t-primary" data-tool="url-decoder">Open</a>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="why-section">
-        <h2>Why Toolbox?</h2>
-        <ul class="why-list">
-          <li>
-            <strong>Privacy First</strong>
-            All processing happens in your browser. No data is sent to any server.
-          </li>
-          <li>
-            <strong>Instant</strong>
-            No loading times, no network requests. Results appear immediately.
-          </li>
-          <li>
-            <strong>Works Offline</strong>
-            Once loaded, it works without an internet connection.
-          </li>
-        </ul>
+        <div class="why-section">
+          <h2>Why Toolbox?</h2>
+          <ul class="why-list">
+            <li>
+              <strong>Privacy First</strong>
+              All processing happens in your browser. No data is sent to any server.
+            </li>
+            <li>
+              <strong>Instant</strong>
+              No loading times, no network requests. Results appear immediately.
+            </li>
+            <li>
+              <strong>Works Offline</strong>
+              Once loaded, it works without an internet connection.
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
 
     <!-- URL Decoder View -->
     <div class="tool-view hidden" id="view-url-decoder">
-      <div class="tool-header">
-        <h1>URL Decoder</h1>
-        <p>Encode and decode URLs and URI components. Handles spaces, special characters, and Unicode.</p>
+      <div class="content-wrapper">
+        <div class="tool-header">
+          <h1>URL Decoder</h1>
+          <p>Encode and decode URLs and URI components. Handles spaces, special characters, and Unicode.</p>
+        </div>
+
+        <form class="mzp-c-form" id="urlDecoderForm">
+          <div class="mzp-c-form-field">
+            <label class="mzp-c-form-label">Operation</label>
+            <div class="mzp-c-choices-inline">
+              <label class="mzp-c-choice">
+                <input type="radio" name="operation" value="decode" checked>
+                <span>Decode</span>
+              </label>
+              <label class="mzp-c-choice">
+                <input type="radio" name="operation" value="encode">
+                <span>Encode</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mzp-c-form-field">
+            <label class="mzp-c-form-label">Encoding Type</label>
+            <div class="mzp-c-choices-inline">
+              <label class="mzp-c-choice">
+                <input type="radio" name="encoding" value="component" checked>
+                <span>URI Component</span>
+              </label>
+              <label class="mzp-c-choice">
+                <input type="radio" name="encoding" value="full">
+                <span>Full URI</span>
+              </label>
+            </div>
+            <p class="mzp-c-field-note">URI Component encodes more characters (/, :, etc.) than Full URI</p>
+          </div>
+
+          <div class="mzp-c-form-field">
+            <label for="urlInput" class="mzp-c-form-label">
+              Input
+              <span class="char-count" id="inputCharCount">0 chars</span>
+            </label>
+            <textarea
+              id="urlInput"
+              class="mzp-c-textarea"
+              rows="5"
+              placeholder="Enter URL or text to encode/decode..."
+              spellcheck="false"
+            ></textarea>
+          </div>
+
+          <div class="mzp-c-form-field">
+            <div class="mzp-c-button-container">
+              <button type="submit" class="mzp-c-button mzp-t-primary mzp-t-lg">Process</button>
+              <button type="button" class="mzp-c-button mzp-t-secondary" id="swapBtn">Swap</button>
+              <button type="button" class="mzp-c-button mzp-t-neutral" id="clearBtn">Clear</button>
+            </div>
+          </div>
+
+          <div class="mzp-c-form-field">
+            <label for="urlOutput" class="mzp-c-form-label">
+              Output
+              <span class="char-count" id="outputCharCount">0 chars</span>
+            </label>
+            <textarea
+              id="urlOutput"
+              class="mzp-c-textarea"
+              rows="5"
+              placeholder="Result will appear here..."
+              readonly
+              spellcheck="false"
+            ></textarea>
+            <p class="mzp-c-error-message hidden" id="errorMessage">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span id="errorText">Invalid input</span>
+            </p>
+          </div>
+
+          <div class="mzp-c-form-field">
+            <button type="button" class="mzp-c-button mzp-t-secondary" id="copyBtn">
+              <span id="copyBtnText">Copy to Clipboard</span>
+            </button>
+          </div>
+
+          <div class="examples-section">
+            <h4>Quick Examples</h4>
+            <div class="examples-list">
+              <button type="button" class="example-chip" data-example="https://example.com/search?q=hello world&foo=bar">
+                URL with spaces
+              </button>
+              <button type="button" class="example-chip" data-example="https://example.com/path/%E4%B8%AD%E6%96%87">
+                Encoded Chinese
+              </button>
+              <button type="button" class="example-chip" data-example="user@example.com?subject=Hello World&body=Test message">
+                mailto: parameters
+              </button>
+            </div>
+          </div>
+        </form>
       </div>
-
-      <form class="mzp-c-form" id="urlDecoderForm">
-        <div class="mzp-c-form-field">
-          <label class="mzp-c-form-label">Operation</label>
-          <div class="mzp-c-choices-inline">
-            <label class="mzp-c-choice">
-              <input type="radio" name="operation" value="decode" checked>
-              <span>Decode</span>
-            </label>
-            <label class="mzp-c-choice">
-              <input type="radio" name="operation" value="encode">
-              <span>Encode</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="mzp-c-form-field">
-          <label class="mzp-c-form-label">Encoding Type</label>
-          <div class="mzp-c-choices-inline">
-            <label class="mzp-c-choice">
-              <input type="radio" name="encoding" value="component" checked>
-              <span>URI Component</span>
-            </label>
-            <label class="mzp-c-choice">
-              <input type="radio" name="encoding" value="full">
-              <span>Full URI</span>
-            </label>
-          </div>
-          <p class="mzp-c-field-note">URI Component encodes more characters (/, :, etc.) than Full URI</p>
-        </div>
-
-        <div class="mzp-c-form-field">
-          <label for="urlInput" class="mzp-c-form-label">
-            Input
-            <span class="char-count" id="inputCharCount">0 chars</span>
-          </label>
-          <textarea
-            id="urlInput"
-            class="mzp-c-textarea"
-            rows="5"
-            placeholder="Enter URL or text to encode/decode..."
-            spellcheck="false"
-          ></textarea>
-        </div>
-
-        <div class="mzp-c-form-field">
-          <div class="mzp-c-button-container">
-            <button type="submit" class="mzp-c-button mzp-t-primary mzp-t-lg">Process</button>
-            <button type="button" class="mzp-c-button mzp-t-secondary" id="swapBtn">Swap</button>
-            <button type="button" class="mzp-c-button mzp-t-neutral" id="clearBtn">Clear</button>
-          </div>
-        </div>
-
-        <div class="mzp-c-form-field">
-          <label for="urlOutput" class="mzp-c-form-label">
-            Output
-            <span class="char-count" id="outputCharCount">0 chars</span>
-          </label>
-          <textarea
-            id="urlOutput"
-            class="mzp-c-textarea"
-            rows="5"
-            placeholder="Result will appear here..."
-            readonly
-            spellcheck="false"
-          ></textarea>
-          <p class="mzp-c-error-message hidden" id="errorMessage">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
-            <span id="errorText">Invalid input</span>
-          </p>
-        </div>
-
-        <div class="mzp-c-form-field">
-          <button type="button" class="mzp-c-button mzp-t-secondary" id="copyBtn">
-            <span id="copyBtnText">Copy to Clipboard</span>
-          </button>
-        </div>
-
-        <div class="examples-section">
-          <h4>Quick Examples</h4>
-          <div class="examples-list">
-            <button type="button" class="example-chip" data-example="https://example.com/search?q=hello world&foo=bar">
-              URL with spaces
-            </button>
-            <button type="button" class="example-chip" data-example="https://example.com/path/%E4%B8%AD%E6%96%87">
-              Encoded Chinese
-            </button>
-            <button type="button" class="example-chip" data-example="user@example.com?subject=Hello World&body=Test message">
-              mailto: parameters
-            </button>
-          </div>
-        </div>
-      </form>
     </div>
 
   </main>
